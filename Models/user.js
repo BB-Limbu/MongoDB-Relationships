@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
 const {Schema} = mongoose;
 
-<<<<<<< HEAD
 main().then(() => console.log("DB is connected"))
 .catch((err) => console.log(err));
 
