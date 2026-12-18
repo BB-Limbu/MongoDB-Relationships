@@ -28,6 +28,7 @@ const Order = mongoose.model("Order", orderSchema);
 const customer = mongoose.model("customer", customerSchema);
 
 const addCustomer = async () => {
+  
   // let cust1 = new customer({
   //   name: "Rahul",
   // });
