@@ -15,18 +15,36 @@ const orderSchema = new Schema({
 });
 
 const customerSchema = new Schema({
-  name : String,
-  orders : [
+  name: String,
+  orders: [
     {
-      type : Schema.Types.ObjectId,
-      ref : "Order"
-    }
-  ]
-})
+      type: Schema.Types.ObjectId,
+      ref: "Order",
+    },
+  ],
+});
 
 const Order = mongoose.model("Order", orderSchema);
 const customer = mongoose.model("customer", customerSchema);
 
+const addCustomer = async () => {
+  // let cust1 = new customer({
+  //   name: "Rahul",
+  // });
+  // let order1 = await Order.findOne({item : "Chips"});
+  // let order2 = await Order.findOne({item: "Chocolates"});
+
+  // cust1.orders.push(order1);
+  // cust1.orders.push(order2);
+
+  // let result = await cust1.save();
+  // console.log(result);
+
+  let result = await customer.find({});
+  console.log(result);
+};
+
+addCustomer();
 
 // const addOrders = async ()=>{
 //     let res = await Order.insertMany([
