@@ -29,6 +29,14 @@ const postSchema = new Schema({
 const User = mongoose.model("User", userSchema);
 const Post = mongoose.model("Post", postSchema);
 
+const getData = async ()=>{
+    let result = await Post.findOne({}).populate("user");
+    console.log(result);
+}
+getData();
+
+/*
+
 //Function
 const addData = async () =>{
     // let user1 = new User({
@@ -64,3 +72,4 @@ const del = async () =>{
 }
 
 del();
+*/
