@@ -27,7 +27,7 @@ const customerSchema = new Schema({
 const Order = mongoose.model("Order", orderSchema);
 const customer = mongoose.model("customer", customerSchema);
 
-const addCustomer = async () => {
+const findCustomer = async () => {
   
   // let cust1 = new customer({
   //   name: "Rahul",
@@ -41,11 +41,11 @@ const addCustomer = async () => {
   // let result = await cust1.save();
   // console.log(result);
 
-  let result = await customer.find({});
-  console.log(result);
+  let result = await customer.find({}).populate("orders");
+  console.log(result[0]);
 };
 
-addCustomer();
+findCustomer();
 
 // const addOrders = async ()=>{
 //     let res = await Order.insertMany([
