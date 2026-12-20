@@ -57,3 +57,21 @@ findCustomer();
 // }
 
 // addOrders();
+
+const addCust = async () =>{
+  let newCust = new customer({
+    name : "Karan Arjun"
+  })
+
+  let newOrder = new Order({
+    item: "Pizza",
+    price : 299
+  })
+  newCust.orders.push(newOrder);
+  await newOrder.save();
+  await newCust.save()
+
+  console.log("added new customer")
+}
+
+addCust();
