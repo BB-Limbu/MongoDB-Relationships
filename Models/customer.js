@@ -28,6 +28,7 @@ const customerSchema = new Schema({
 //   console.log("PRE MIDDLEWARE")
 // })
 
+//Handle Deletion middleware
 customerSchema.post("findOneAndDelete", async(data) =>{
   if(data.orders.length){
     let result = await Order.deleteMany({_id : {$in : data.orders}});
@@ -93,6 +94,11 @@ const delCust = async ()=>{
   let data = await Customer.findByIdAndDelete('6b272766089430ab3bc83b32');
   console.log(data);
 }
+const delOrder = async ()=>{
+  let data1 = await Order.findByIdAndDelete('6b271c9bc1662e8758c826d6');
+  console.log(data1);
+}
 
 //addCust();
-delCust();
+//delCust();
+delOrder();
