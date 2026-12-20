@@ -25,7 +25,7 @@ const customerSchema = new Schema({
 });
 
 const Order = mongoose.model("Order", orderSchema);
-const customer = mongoose.model("customer", customerSchema);
+const Customer = mongoose.model("Customer", customerSchema);
 
 const findCustomer = async () => {
   
@@ -41,7 +41,7 @@ const findCustomer = async () => {
   // let result = await cust1.save();
   // console.log(result);
 
-  let result = await customer.find({}).populate("orders");
+  let result = await Customer.find({}).populate("orders");
   console.log(result[0]);
 };
 
@@ -58,8 +58,10 @@ findCustomer();
 
 // addOrders();
 
+
+//add new  item function
 const addCust = async () =>{
-  let newCust = new customer({
+  let newCust = new Customer({
     name : "Karan Arjun"
   })
 
@@ -74,4 +76,12 @@ const addCust = async () =>{
   console.log("added new customer")
 }
 
-addCust();
+//delete function
+
+const delCust = async ()=>{
+  let data = await Customer.findByIdAndDelete('6b271c9bc1662e8758c826d5');
+  console.log(data);
+}
+
+//addCust();
+delCust();
