@@ -24,6 +24,17 @@ const customerSchema = new Schema({
   ],
 });
 
+// customerSchema.pre("findOneAndDelete", async () =>{
+//   console.log("PRE MIDDLEWARE")
+// })
+
+customerSchema.post("findOneAndDelete", async(data) =>{
+  if(data.orders.length){
+    let result = await Order.deleteMany({_id : {$in : data.orders}});
+      console.log(result);
+  }
+})
+
 const Order = mongoose.model("Order", orderSchema);
 const Customer = mongoose.model("Customer", customerSchema);
 
@@ -66,8 +77,8 @@ const addCust = async () =>{
   })
 
   let newOrder = new Order({
-    item: "Pizza",
-    price : 299
+    item: "swizz",
+    price : 399
   })
   newCust.orders.push(newOrder);
   await newOrder.save();
@@ -79,7 +90,7 @@ const addCust = async () =>{
 //delete function
 
 const delCust = async ()=>{
-  let data = await Customer.findByIdAndDelete('6b271c9bc1662e8758c826d5');
+  let data = await Customer.findByIdAndDelete('6b272766089430ab3bc83b32');
   console.log(data);
 }
 
